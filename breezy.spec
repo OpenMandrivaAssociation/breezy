@@ -3,29 +3,29 @@
 # split the tools from main package ?
 # split the doc ?
 %define use_bundled_pyo3 1
-%define short_ver %(echo %{version}|cut -d. -f1,2)
 Name:           breezy
 Epoch:          0
-Version:        3.3.5
-Release:        3
+Version:        3.3.25
+Release:        1
 Summary:        Next-generation distributed version control
 Group:          Development/Other
 License:        GPLv2+
 URL:            https://www.breezy-vcs.org/
-Source0:        https://launchpad.net/brz/%{short_ver}/%{version}/+download/%{name}-%{version}.tar.gz
-Source1:	https://launchpad.net/brz/%{short_ver}/%{version}/+download/%{name}-%{version}.tar.gz.asc
-Source2:	pyo3-vendor.tar.xz
+Source0:        https://files.pythonhosted.org/packages/source/b/breezy/breezy-%{version}.tar.gz
+Source1:	breezy-%{version}-vendor.tar.xz
+Source2:	breezy-%{version}-Cargo.lock
 BuildRequires:	gettext
 BuildRequires:  pkgconfig(python)
 BuildRequires:	python%{pyver}dist(pip)
+BuildRequires:	python%{pyver}dist(setuptools)
 BuildRequires:	python%{pyver}dist(setuptools-gettext)
 BuildRequires:	python%{pyver}dist(setuptools-rust)
 BuildRequires:	python%{pyver}dist(cython)
 BuildRequires:	python%{pyver}dist(configobj)
 BuildRequires:	python%{pyver}dist(pyyaml)
+BuildRequires:	cargo
 BuildRequires:	rust
 
-Requires:	python%{pyver}dist(dist(fastimport)
 Provides:	bzr
 Obsoletes:	bzr < 3
 
@@ -65,20 +65,19 @@ export TMPDIR=/tmp
 
 %if 0%{?use_bundled_pyo3}
 mkdir -p my_rust_vendor
-cd my_rust_vendor
-%{__tar} xf %{SOURCE2}
-mkdir -p ../.cargo 
-cat > ../.cargo/config <<EOL
+%{__tar} -C my_rust_vendor -xf %{SOURCE1}
+cp -p %{SOURCE2} Cargo.lock
+mkdir -p .cargo
+cat > .cargo/config.toml << 'EOF'
 [source.crates-io]
 replace-with = "vendored-sources"
 
 [source.vendored-sources]
-directory = "$(pwd)" 
-EOL
-
-cd -
+directory = "my_rust_vendor"
+EOF
 %endif
 
+export CARGO_NET_OFFLINE=true
 %py_build
 %make_build man1/brz.1
 
