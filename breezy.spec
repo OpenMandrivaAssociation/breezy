@@ -23,6 +23,13 @@ BuildRequires:	python%{pyver}dist(setuptools-rust)
 BuildRequires:	python%{pyver}dist(cython)
 BuildRequires:	python%{pyver}dist(configobj)
 BuildRequires:	python%{pyver}dist(pyyaml)
+BuildRequires:	python%{pyver}dist(catalogus)
+BuildRequires:	python%{pyver}dist(fastbencode)
+BuildRequires:	python%{pyver}dist(patiencediff)
+BuildRequires:	python%{pyver}dist(merge3)
+BuildRequires:	python%{pyver}dist(dulwich)
+BuildRequires:	python%{pyver}dist(urllib3)
+BuildRequires:	python%{pyver}dist(vcsgraph)
 BuildRequires:	cargo
 BuildRequires:	rust
 BuildRequires:	make
