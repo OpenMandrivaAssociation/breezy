@@ -25,6 +25,7 @@ BuildRequires:	python%{pyver}dist(configobj)
 BuildRequires:	python%{pyver}dist(pyyaml)
 BuildRequires:	cargo
 BuildRequires:	rust
+BuildRequires:	make
 
 Provides:	bzr
 Obsoletes:	bzr < 3
@@ -79,7 +80,7 @@ EOF
 
 export CARGO_NET_OFFLINE=true
 %py_build
-%make_build man1/brz.1
+%make_build PYTHON=python man1/brz.1
 
 %install
 %py_install
